@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { PORTFOLIO_CONFIG, type Project } from "../config/portfolio";
-import { ArrowUpRight, Sparkles, X, CheckCircle, Hammer } from "lucide-react";
+import { ArrowUpRight, Sparkles, X, CheckCircle } from "lucide-react";
 import { GithubIcon } from "./SocialIcons";
 import { useSectionReveals } from "../hooks/useSectionReveals";
 
@@ -24,7 +24,7 @@ const TitleWithAccent: React.FC<{ title: string }> = ({ title }) => {
 };
 
 export const ProjectsSection: React.FC = () => {
-  const { projects, theme, currentlyBuilding } = PORTFOLIO_CONFIG;
+  const { projects, theme } = PORTFOLIO_CONFIG;
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   // Body scroll lock and Escape to close modal
@@ -215,47 +215,6 @@ export const ProjectsSection: React.FC = () => {
           })}
         </div>
 
-        {/* "Currently Building" strip for in-progress projects */}
-        {currentlyBuilding && (
-          <div
-            data-reveal="up"
-            className="mt-20 md:mt-28 p-6 md:p-8 rounded-3xl bg-gradient-to-r from-emerald-950/20 via-[#0d0d0d] to-emerald-950/20 border border-emerald-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xl"
-          >
-            <div className="flex flex-col gap-2 max-w-2xl">
-              <div className="flex items-center gap-2">
-                <Hammer className="w-4 h-4 text-emerald-400" />
-                <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">
-                  {currentlyBuilding.status}
-                </span>
-              </div>
-              <h4 className="text-xl md:text-2xl font-black text-white">
-                {currentlyBuilding.title}
-              </h4>
-              <p className="text-xs md:text-sm text-gray-400 leading-relaxed font-light">
-                {currentlyBuilding.description}
-              </p>
-              <div className="flex flex-wrap gap-1.5 mt-1">
-                {currentlyBuilding.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <a
-              href={currentlyBuilding.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 hover:bg-emerald-400 hover:text-black transition-all shrink-0"
-            >
-              <GithubIcon className="w-4 h-4" /> View Repo
-            </a>
-          </div>
-        )}
       </div>
 
       {/* Project Details Modal */}

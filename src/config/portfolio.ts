@@ -256,27 +256,50 @@ export const PORTFOLIO_CONFIG = {
   /* Featured Projects with explicit Problem, Role, Stack, and Result */
   projects: [
     {
-      id: "momentum-job-tracker",
-      title: "Job Search Momentum",
-      subtitle: "AI-powered job search and career planning tracker with 3D graphics.",
-      problem: "Job seekers lose track of multi-stage interview pipelines and struggle to tie their real repository code to job requirements.",
-      role: "Designed and built full-stack architecture, Kanban drag-and-drop state, Three.js 3D career orbit graphics, and PostgreSQL backend.",
-      result: "Live on Vercel with active user sessions, sub-100ms API response times, and persistent Postgres data storage.",
+      id: "dead-air-404",
+      title: "Dead Air · 404 Page",
+      subtitle: "A 404 page you tune like a radio, for the haX.baby 404 hackathon.",
+      problem: "Most 404 pages are a dead end. This one has to stay helpful (home, back, a real HTTP 404) while still telling a story.",
+      role: "Solo build. I set the concept, scope and checks; the code was written with Claude Code under my direction, as disclosed in the repo.",
+      result: "Live on Vercel: real HTTP 404 on every broken URL, keyboard-operable dial, reduced-motion and no-JS fallbacks, offline support, English, Hindi and Kannada.",
       description:
-        "A smart job tracker with a drag-and-drop Kanban board, a visual stage timeline, and 3D career graphics. Analyzes job descriptions and links your technical skills to portfolio code.",
-      tags: ["React", "TypeScript", "Three.js", "Node.js", "PostgreSQL", "TailwindCSS"],
+        "Every broken URL becomes its own radio frequency and last broadcast. Scroll-scrubbed film, a tuning dial you can drag or drive with the keyboard, and a link home on lock.",
+      tags: ["HTML", "CSS", "JavaScript", "Web Audio", "Vercel Edge", "Accessibility"],
+      category: "Interactive Web",
+      image: "/projects/dead-air-404.jpg",
+      accentColor: "#ff5c61",
+      demoUrl: "https://dead-air-404-rho.vercel.app/this-does-not-exist",
+      githubUrl: "https://github.com/ugesh13/dead-air-404",
+      architecture: [
+        "Path hashed into a stable FM frequency and one of nine hand-written broadcasts",
+        "Keyboard-operable tuning dial (arrows, Page Up/Down, Home, End)",
+        "Reduced-motion and no-JS fallbacks, 320px layout, offline service worker",
+        "Real 404 status from a Vercel Edge function, checked by a status test suite",
+      ],
+      metrics: ["Real HTTP 404", "3 Languages", "Keyboard + No-JS"],
+    },
+    {
+      id: "momentum-job-tracker",
+      title: "Momentum · Job Tracker",
+      subtitle: "Job application tracker with a stage timeline and Kanban board.",
+      problem: "Job seekers lose track of applications spread across many stages and companies.",
+      role: "Full-stack build with AI tools (Replit, Lovable, Antigravity): React frontend, Express API, Postgres with Drizzle, Firebase sign-in.",
+      result: "Live on Vercel with per-user data in Postgres. Career Intelligence screens are concept mock-ups, labelled as such in the repo.",
+      description:
+        "Track applications through Wishlist, Applied, Interview, Offer and Closed in a stage timeline or a Kanban board, with insights and saved job alerts.",
+      tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "Firebase Auth", "TailwindCSS"],
       category: "Full-Stack Web App",
       image: "/projects/interactive-web-app.jpg",
       accentColor: "#ff5c3d",
       demoUrl: "https://momentum-job-tracker.vercel.app/",
       githubUrl: "https://github.com/ugesh13/Job_Application_Tracker",
       architecture: [
-        "Dual-mode application tracker with Kanban drag-and-drop and visual stage timeline",
-        "WebGL 3D career object and real-time orbit telemetry built with Three.js",
-        "Evidence matrix correlating technical skills to verified portfolio repositories",
-        "Job description deconstruction into core requirements and application strategy simulator",
+        "pnpm monorepo: React + Vite client, Express API, shared Drizzle schema",
+        "OpenAPI contract with generated React Query hooks and Zod validation",
+        "Stage timeline and Kanban views over the same application data",
+        "Firebase authentication (Google, GitHub, phone)",
       ],
-      metrics: ["Live on Vercel", "Three.js 3D", "PostgreSQL"],
+      metrics: ["Live on Vercel", "PostgreSQL", "OpenAPI"],
     },
     {
       id: "citecheck-ai",
@@ -300,29 +323,6 @@ export const PORTFOLIO_CONFIG = {
         "Strict evidence-first sign-off workflow preventing publication of unverified AI claims",
       ],
       metrics: ["117 Tests (pytest)", "Live on Vercel", "FastAPI"],
-    },
-    {
-      id: "memguard-ai",
-      title: "MemGuard AI",
-      subtitle: "Fine-tuned model audit workflow & data leakage defense dashboard.",
-      problem: "Fine-tuned LLMs frequently leak sensitive training data and PII through adversarial extraction prompts.",
-      role: "Engineered automated extraction probe simulator, leakage scoring pipeline (exact match, embedding similarity, PII), and judge dashboard.",
-      result: "Built and deployed live audit dashboard for AVISHKAR hackathon evaluation with real-time threat risk categorization.",
-      description:
-        "Designed an audit workflow for fine-tuned models: register a model, generate extraction probes, detect leakage (exact match, semantic similarity, PII), and score risk from Low to Critical with remediation steps.",
-      tags: ["AI Security", "React", "Python", "Model Auditing", "TailwindCSS"],
-      category: "AI Security & Governance",
-      image: "/projects/memguard-ai.jpg",
-      accentColor: "#ff5c3d",
-      // TODO: add MemGuard repo URL
-      // githubUrl: "https://github.com/ugesh13/...",
-      architecture: [
-        "Automated extraction probe generator assessing memorization in fine-tuned models",
-        "Multi-factor leakage detection (exact match, semantic embedding similarity, regex PII)",
-        "Risk scoring matrix categorizing audit vulnerabilities from Low to Critical",
-        "Interactive dashboard displaying test telemetry and actionable remediation steps",
-      ],
-      metrics: ["Hackathon Project", "Leakage Defense", "Risk Scoring"],
     },
     {
       id: "ecg-arrhythmia",
@@ -369,17 +369,6 @@ export const PORTFOLIO_CONFIG = {
       metrics: ["IEEE-Style Paper", "Explainable AI", "OULAD Dataset"],
     },
   ] as Project[],
-
-  /* In-progress project displayed in "Currently building" strip */
-  currentlyBuilding: {
-    id: "secureclass",
-    title: "SecureClass",
-    subtitle: "Digital Classroom Security & Academic Assessment Management",
-    description: "A secure web platform for online academic exams and student privacy protection. Designed to prevent examination malpractice while maintaining strict audit trails and student record integrity.",
-    tags: ["Education Tech", "Security", "Assessment Engine", "In Active Development"],
-    status: "In Active Development",
-    githubUrl: "https://github.com/ugesh13/SecureClass",
-  },
 
   /* Concise personal note — no bloated gaming cards */
   interestsNote:

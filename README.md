@@ -33,12 +33,11 @@ Detail-oriented **Computer Science and Business Systems (CSBS)** student at **Ja
 
 | Project | Stack | Key Highlights | Links |
 |---|---|---|---|
-| **[Job Search Momentum](https://momentum-job-tracker.vercel.app/)** | React, TypeScript, Three.js, PostgreSQL | AI job search tracker with Kanban board, 3D career graphics, and PostgreSQL backend. | [Demo](https://momentum-job-tracker.vercel.app/) · [GitHub](https://github.com/ugesh13/Job_Application_Tracker) |
-| **[CiteCheck AI](https://citecheck-jet.vercel.app/)** | React, FastAPI, Python, SQLModel, Pytest | Evidence-first brand governance engine where AI suggests and humans decide. 117 automated pytest tests. | [Demo](https://citecheck-jet.vercel.app/) · [GitHub](https://github.com/ugesh13/CiteCheck_AI) |
-| **MemGuard AI** | React, Python, Model Auditing, Tailwind | Fine-tuned model extraction probe simulator and data leakage defense dashboard built for AVISHKAR hackathon. | *(In Review / Private)* |
+| **[Dead Air · 404 Page](https://dead-air-404-rho.vercel.app/this-does-not-exist)** | HTML, CSS, JavaScript, Web Audio, Vercel Edge | Solo build for the haX.baby 404 hackathon. Real HTTP 404, keyboard-operable tuning dial, reduced-motion and no-JS fallbacks, offline, English/Hindi/Kannada. Code written with Claude Code (disclosed in the repo). | [Demo](https://dead-air-404-rho.vercel.app/this-does-not-exist) · [GitHub](https://github.com/ugesh13/dead-air-404) |
+| **[Momentum](https://momentum-job-tracker.vercel.app/)** | React, TypeScript, Express, PostgreSQL | Job application tracker with a stage timeline and Kanban board. Sign-in required. The Career Intelligence screens are concept mock-ups (see the repo README). | [Demo](https://momentum-job-tracker.vercel.app/) · [GitHub](https://github.com/ugesh13/Job_Application_Tracker) |
+| **[CiteCheck AI](https://citecheck-jet.vercel.app/)** | React, FastAPI, Python, SQLModel, Pytest | Evidence-first brand governance engine where AI suggests and humans decide. 117 automated pytest tests. Team project (Team TECHNOVA); I built the verifier engine, store layer, DOCX parser and evaluation harness. | [Demo](https://citecheck-jet.vercel.app/) · [GitHub](https://github.com/ugesh13/CiteCheck_AI) |
 | **[ECG Arrhythmia Detection](https://github.com/ugesh13/ECG_ARRHYTHMIA_ANALYSIS)** | Python, Signal Processing, ML, Web UI | Biomedical signal preprocessing and ML classification pipeline presented to university faculty. | [GitHub](https://github.com/ugesh13/ECG_ARRHYTHMIA_ANALYSIS) |
 | **[Student Performance & XAI](https://github.com/ugesh13/IEEE_Research_Web)** | Python, Machine Learning, Explainable AI | IEEE-style research studying student outcomes on the OULAD dataset using SHAP feature attribution. | [Research Repo](https://github.com/ugesh13/IEEE_Research_Web) |
-| **SecureClass** *(In Development)* | Security, Academic Tech, React | Privacy-preserving digital classroom and academic assessment integrity engine. | [GitHub](https://github.com/ugesh13/SecureClass) |
 
 ---
 
@@ -52,6 +51,12 @@ Detail-oriented **Computer Science and Business Systems (CSBS)** student at **Ja
 ### Hackathon Participations
 1. **SIH 2026, Internal Round, JAIN FET** — Smart India Hackathon 2026 Internal Round at JAIN Faculty of Engineering and Technology (FET).
 2. **Certificate of Participation, AVISHKAR 2026 Alumni-Led Hackathon** — JAIN Faculty of Engineering & Technology (FET), Bengaluru (Oct 31 to Nov 1, 2026).
+
+---
+
+## 🤖 AI use
+
+This portfolio was built with the AI tools Replit, Lovable and Antigravity, together with my own coding. Each project repo has its own AI-use note.
 
 ---
 
