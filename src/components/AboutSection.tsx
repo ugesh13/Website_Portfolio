@@ -125,7 +125,7 @@ export const AboutSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Impact metrics: 3 apps (2 live), 117 tests (pytest), 2 hackathons, SGPA 9.09 / 9.24 */}
+        {/* Impact metrics: 3 apps (2 live), 117 tests (pytest), 4 hackathons, SGPA 9.09 / 9.24 */}
         <div
           data-reveal-group="0.1"
           className="mt-16 md:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"

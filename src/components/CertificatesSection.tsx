@@ -17,6 +17,25 @@ import {
 } from "lucide-react";
 import { useSectionReveals } from "../hooks/useSectionReveals";
 
+/** Shown in place of a certificate picture: the placing, the event and the date. */
+const RankTile: React.FC<{ cert: Certificate }> = ({ cert }) => (
+  <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-emerald-500/10 via-[#0b0b0b] to-[#050505] text-center px-6">
+    <Trophy className="w-7 h-7 text-emerald-400" aria-hidden="true" />
+    {cert.rank ? (
+      <>
+        <span className="text-4xl md:text-5xl font-black font-mono tracking-tight text-white">
+          {cert.rank.place}
+        </span>
+        <span className="text-xs font-mono uppercase tracking-wider text-gray-400">
+          {cert.rank.of}
+        </span>
+      </>
+    ) : null}
+    <span className="mt-1 text-sm font-semibold text-gray-200">{cert.title}</span>
+    {cert.date && <span className="text-xs font-mono text-gray-500">{cert.date}</span>}
+  </div>
+);
+
 export const CertificatesSection: React.FC = () => {
   const { certificates, theme } = PORTFOLIO_CONFIG;
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
@@ -32,7 +51,7 @@ export const CertificatesSection: React.FC = () => {
     id: idx + 1,
     title: c.title,
     issuer: c.issuer,
-    imageUrl: c.image,
+    imageUrl: c.image ?? "",
     width: c.width,
     height: c.height,
   }));
@@ -113,14 +132,14 @@ export const CertificatesSection: React.FC = () => {
               className="w-1.5 h-1.5 rounded-full"
             />
             <span className="text-xs font-mono font-medium tracking-wider text-gray-400 uppercase">
-              5 Certificates &amp; Participations
+              {certificates.length} Certificates &amp; Hackathons
             </span>
           </div>
           <h2
             data-reveal-lines
             className="text-3xl md:text-5xl font-black tracking-tight uppercase"
           >
-            {["Credentials &", "Participations"].map((line) => (
+            {["Credentials &", "Hackathons"].map((line) => (
               <span key={line} className="block overflow-hidden pb-[0.08em]">
                 <span className="line block text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800">
                   {line}
@@ -129,7 +148,7 @@ export const CertificatesSection: React.FC = () => {
             ))}
           </h2>
           <p className="mt-4 text-xs sm:text-sm md:text-base text-gray-400 font-light max-w-xl">
-            Verified learning credentials across AI foundations and core programming, followed by competitive collegiate hackathon participations.
+            Verified learning credentials across AI foundations and core programming, followed by two national hackathon finals and two campus hackathons.
           </p>
         </div>
 
@@ -222,7 +241,7 @@ export const CertificatesSection: React.FC = () => {
           <div className="flex items-center gap-2 mb-6">
             <Trophy className="w-4 h-4 text-emerald-400" />
             <h3 className="text-sm font-mono uppercase tracking-wider text-gray-200 font-semibold">
-              Hackathon Participations (2)
+              Hackathons ({hackathonCerts.length})
             </h3>
           </div>
 
@@ -245,14 +264,18 @@ export const CertificatesSection: React.FC = () => {
                     }}
                     className="group relative block w-full aspect-[16/11] rounded-xl overflow-hidden border border-white/10 mb-4 cursor-pointer"
                   >
-                    <img
-                      src={hack.image}
-                      alt={`${hack.title} — certificate of participation`}
-                      width={hack.width || 1600}
-                      height={hack.height || 1066}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
+                    {hack.image ? (
+                      <img
+                        src={hack.image}
+                        alt={`${hack.title} certificate`}
+                        width={hack.width || 1600}
+                        height={hack.height || 1066}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <RankTile cert={hack} />
+                    )}
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                       <span className="px-3 py-1.5 rounded-full bg-black/80 text-white text-xs font-mono">
                         Click to enlarge
@@ -330,13 +353,24 @@ export const CertificatesSection: React.FC = () => {
                 style={{ touchAction: "pan-x pan-y pinch-zoom" }}
                 className="p-4 md:p-6 flex-1 overflow-auto flex items-center justify-center bg-black/80 min-h-[250px]"
               >
-                <img
-                  src={selectedCert.image}
-                  alt={`${selectedCert.title} certificate awarded by ${selectedCert.issuer}`}
-                  width={selectedCert.width || 1600}
-                  height={selectedCert.height || 1200}
-                  className="max-h-[60vh] w-auto max-w-full object-contain rounded-xl border border-white/10 shadow-2xl"
-                />
+                {selectedCert.image ? (
+                  <img
+                    src={selectedCert.image}
+                    alt={`${selectedCert.title} certificate awarded by ${selectedCert.issuer}`}
+                    width={selectedCert.width || 1600}
+                    height={selectedCert.height || 1200}
+                    className="max-h-[60vh] w-auto max-w-full object-contain rounded-xl border border-white/10 shadow-2xl"
+                  />
+                ) : (
+                  <div className="w-full max-w-2xl">
+                    <div className="aspect-[16/11] rounded-xl overflow-hidden border border-white/10">
+                      <RankTile cert={selectedCert} />
+                    </div>
+                    <p className="mt-4 text-xs sm:text-sm text-gray-300 leading-relaxed font-light">
+                      {selectedCert.description}
+                    </p>
+                  </div>
+                )}
               </div>
 
               {/* Modal Footer with 44px Touch Arrows */}

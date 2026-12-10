@@ -68,8 +68,11 @@ export interface Certificate {
   duration?: string;
   skills?: string[];
   description: string;
-  image: string;
+  /** Optional: when missing, the card shows a rank tile instead of a picture. */
+  image?: string;
   badge?: string;
+  /** Optional short rank line for the tile, e.g. "4th" over "of 50 finalist teams". */
+  rank?: { place: string; of: string };
   type: "course" | "hackathon";
   verificationUrl?: string;
   width?: number;
@@ -147,9 +150,9 @@ export const PORTFOLIO_CONFIG = {
       footnote: "pytest, backend",
     },
     {
-      value: "2",
+      value: "4",
       label: "Hackathons",
-      detail: "Participant in Smart India Hackathon & AVISHKAR 2026 Alumni-Led Hackathon.",
+      detail: "National finalist at CodeNexus India 2026 (4th of 50) and Codex 48; participant in Smart India Hackathon 2026 and AVISHKAR 2026.",
     },
     {
       value: "9.09 / 9.24",
@@ -174,7 +177,7 @@ export const PORTFOLIO_CONFIG = {
     },
   ] as SkillCategory[],
 
-  /* Certificates: 3 Learning Credentials First, 2 Hackathons in separate category */
+  /* Certificates: 3 Learning Credentials First, 4 Hackathons in separate category */
   certificates: [
     {
       id: "linkedin-generative-ai",
@@ -222,6 +225,30 @@ export const PORTFOLIO_CONFIG = {
       verificationUrl: "https://www.sololearn.com",
       width: 1600,
       height: 1129,
+    },
+    {
+      id: "codenexus-india-2026",
+      title: "CodeNexus India 2026, National Finalist",
+      issuer: "We Code Coders (listed on Unstop)",
+      date: "November 2026",
+      type: "hackathon",
+      skills: ["AI Product Build", "Team Leadership", "Rapid Prototyping", "Hackathon"],
+      description:
+        "Led team TECHNOVA to 4th of 50 finalist teams over three online rounds. We built Inkloom Guardian, an AI brand-governance web app that checks content against a brand's approved rules, explains each issue and leaves the final call to a person. Certificate ID CNX-VQGFSQ.",
+      badge: "National Finalist · 4th of 50",
+      rank: { place: "4th", of: "of 50 finalist teams" },
+    },
+    {
+      id: "codex-48",
+      title: "Codex 48, National Finalist",
+      issuer: "We Code Coders (listed on Unstop)",
+      date: "October – November 2026",
+      type: "hackathon",
+      skills: ["AI Product Build", "Team Leadership", "Rapid Prototyping", "Hackathon"],
+      description:
+        "Led team TECHNOVA to the final round, placing 20th of 50 finalist teams. We built CiteCheck AI, which checks AI-written claims before they are published, with every finding cited and approved by a person. Certificate ID CX48-8RNQNT.",
+      badge: "National Finalist · 20th of 50",
+      rank: { place: "20th", of: "of 50 finalist teams" },
     },
     {
       id: "sih-2026",
